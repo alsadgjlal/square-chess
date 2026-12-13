@@ -81,8 +81,7 @@ async function insertBatch(rows) {
       opening_tags, daily_date_ms, is_active
     )
     VALUES ${placeholders.join(',')}
-    ON CONFLICT (puzzle_id)
-    DO UPDATE SET is_active = true
+    ON CONFLICT (puzzle_id) DO NOTHING
   `, values)
 
   return result.rowCount || 0
