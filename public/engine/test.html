@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<body>
+<pre id="out">Loading Stockfish...</pre>
+<script>
+const out = document.getElementById('out');
+const worker = new Worker('/engine/stockfish-19-lite-single.js');
+worker.onmessage = e => {
+  out.textContent += '\n' + e.data;
+  if (e.data === 'uciok') {
+    worker.postMessage('isready');
+  }
+  if (e.data === 'readyok') {
+    worker.postMessage('position startpos');
+    worker.postMessage('go depth 8');
+  }
+};
+worker.onerror = e => out.textContent += '\nERROR: ' + e.message;
+worker.postMessage('uci');
+</script>
+</body>
+</html>

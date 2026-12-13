@@ -1,0 +1,537 @@
+
+.training-screen {
+  min-height: 100vh;
+  background: #111713;
+  color: #edf2e9;
+  padding-bottom: 90px;
+}
+
+.training-screen .game-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 18px;
+  background: #171f19;
+  border-bottom: 1px solid #29362b;
+}
+
+.training-screen .back-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #344435;
+  border-radius: 11px;
+  background: #202a22;
+  color: #d5e5c7;
+  font-size: 28px;
+}
+
+.training-screen .game-header strong,
+.training-screen .game-header small {
+  display: block;
+}
+
+.training-screen .game-header strong {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: #b9d98a;
+}
+
+.training-screen .game-header small {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #9ba99b;
+}
+
+.training-header-icon {
+  margin-left: auto;
+  color: #b9d98a;
+  font-size: 27px;
+}
+
+.training-content {
+  width: min(100% - 28px, 620px);
+  margin: 20px auto 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.training-heading {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.training-heading > span {
+  font-size: 37px;
+  color: #b9d98a;
+}
+
+.training-heading h1 {
+  margin: 5px 0;
+  font-size: 25px;
+}
+
+.training-heading p {
+  color: #96a397;
+  font-size: 13px;
+}
+
+.training-categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 1px 10px;
+  scrollbar-width: none;
+}
+
+.training-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.training-categories button {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: 1px solid #344337;
+  border-radius: 11px;
+  background: #1b251e;
+  color: #c5d0c3;
+  font-size: 12px;
+}
+
+.training-categories button span {
+  font-size: 17px;
+}
+
+.training-categories button.category-active {
+  background: #b9d98a;
+  color: #172017;
+  border-color: #b9d98a;
+  font-weight: 700;
+}
+
+.training-error {
+  padding: 12px;
+  border: 1px solid #754747;
+  border-radius: 10px;
+  background: #302020;
+  color: #ffaaaa;
+  font-size: 13px;
+}
+
+.training-loading {
+  padding: 35px 15px;
+  text-align: center;
+  color: #b9d98a;
+  background: #1b251e;
+  border: 1px solid #344337;
+  border-radius: 14px;
+}
+
+.training-loading button {
+  display: block;
+  margin: 15px auto 0;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #b9d98a;
+  color: #172017;
+}
+
+.puzzle-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.puzzle-info > div {
+  padding: 12px 8px;
+  border: 1px solid #303e33;
+  border-radius: 12px;
+  background: #1b251e;
+  text-align: center;
+}
+
+.puzzle-info small,
+.puzzle-info strong {
+  display: block;
+}
+
+.puzzle-info small {
+  color: #94a294;
+  font-size: 10px;
+}
+
+.puzzle-info strong {
+  margin-top: 5px;
+  color: #c3df9b;
+  font-size: 17px;
+}
+
+.puzzle-prompt {
+  padding: 14px;
+  border: 1px solid #384a38;
+  border-radius: 12px;
+  background: #202c21;
+}
+
+.puzzle-prompt strong {
+  color: #c2df98;
+  font-size: 14px;
+}
+
+.puzzle-prompt p {
+  margin: 7px 0 0;
+  color: #d3dcd0;
+  font-size: 13px;
+}
+
+.training-player {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.training-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #29392b;
+  color: #c5df9b;
+  font-size: 24px;
+}
+
+.training-player strong,
+.training-player small {
+  display: block;
+}
+
+.training-player strong {
+  font-size: 13px;
+}
+
+.training-player small {
+  max-width: 290px;
+  margin-top: 4px;
+  color: #93a293;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.training-board {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  overflow: hidden;
+  border: 5px solid #29382c;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #0006;
+  direction: ltr;
+}
+
+.training-board .square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.training-board .square.light {
+  background: #e7e9d2;
+}
+
+.training-board .square.dark {
+  background: #78946b;
+}
+
+.training-board .square.selected {
+  background: #c5ce57;
+}
+
+.training-board .piece-svg {
+  width: 91%;
+  height: 91%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.training-board .move-dot {
+  position: absolute;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: #253c2c88;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.training-board .capture-ring {
+  position: absolute;
+  inset: 3px;
+  border: 5px solid #263e2b99;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.training-board .rank-coordinate,
+.training-board .file-coordinate {
+  position: absolute;
+  z-index: 4;
+  font-size: clamp(8px, 2vw, 11px);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.training-board .rank-coordinate {
+  top: 2px;
+  left: 3px;
+}
+
+.training-board .file-coordinate {
+  bottom: 1px;
+  right: 3px;
+}
+
+.training-board .square.light .rank-coordinate,
+.training-board .square.light .file-coordinate {
+  color: #78946b;
+}
+
+.training-board .square.dark .rank-coordinate,
+.training-board .square.dark .file-coordinate {
+  color: #e7e9d2;
+}
+
+.puzzle-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.puzzle-actions button {
+  min-height: 43px;
+  border: 1px solid #3c4d3d;
+  border-radius: 10px;
+  background: #202c22;
+  color: #d8e3d3;
+  font-size: 12px;
+}
+
+.puzzle-actions button:last-child {
+  background: #b9d98a;
+  border-color: #b9d98a;
+  color: #172017;
+  font-weight: 700;
+}
+
+.puzzle-actions button:disabled {
+  opacity: .45;
+}
+
+.training-feedback,
+.training-success {
+  padding: 13px;
+  border-radius: 10px;
+  background: #253326;
+  color: #d7e9bd;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.training-success {
+  border: 1px solid #648b50;
+  background: #203323;
+  color: #bde99a;
+}
+
+.training-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.training-tags span {
+  padding: 6px 10px;
+  border: 1px solid #344638;
+  border-radius: 20px;
+  background: #1b251e;
+  color: #a9bd9d;
+  font-size: 10px;
+}
+
+.training-analytics {
+  margin-top: 12px;
+  padding: 17px;
+  border: 1px solid #344337;
+  border-radius: 14px;
+  background: #1a241d;
+}
+
+.training-analytics h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.training-analytics > p {
+  color: #96a397;
+  font-size: 12px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #303c32;
+  font-size: 12px;
+}
+
+.skill-row strong {
+  color: #c4df9b;
+}
+
+.skill-row small {
+  color: #91a091;
+}
+
+.training-note {
+  margin-top: 10px;
+  color: #657467;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.training-screen .bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-top: 1px solid #303d32;
+  background: #171f19;
+}
+
+.training-screen .bottom-nav button {
+  padding: 9px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #9eac9e;
+  font-size: 13px;
+}
+
+.training-screen .bottom-nav button.active {
+  background: #b9d98a;
+  color: #172017;
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .training-content {
+    width: min(100% - 40px, 600px);
+  }
+
+  .training-board {
+    max-width: 560px;
+    margin: auto;
+  }
+}
+
+/* Training category-first screen */
+.training-selecting .training-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  overflow: visible;
+}
+
+.training-selecting .training-categories button {
+  min-height: 90px;
+  white-space: normal;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.training-selecting .training-categories button span {
+  font-size: 27px;
+}
+
+.training-selecting .training-error,
+.training-selecting .training-loading,
+.training-selecting .puzzle-info,
+.training-selecting .puzzle-prompt,
+.training-selecting .training-player,
+.training-selecting .training-board,
+.training-selecting .puzzle-actions,
+.training-selecting .training-feedback,
+.training-selecting .training-success,
+.training-selecting .training-tags,
+.training-selecting .training-analytics,
+.training-selecting .training-note {
+  display: none !important;
+}
+
+.training-category-back {
+  margin: 12px 0;
+  padding: 10px 16px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Smooth piece movement - Training board only */
+.training-board {
+  position: relative;
+}
+
+.training-board .training-moving-piece {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  pointer-events: none;
+  animation: training-piece-slide 240ms cubic-bezier(.2,.75,.25,1) forwards;
+}
+
+.training-board .training-moving-piece img {
+  width: 91%;
+  height: 91%;
+  object-fit: contain;
+}
+
+@keyframes training-piece-slide {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--move-x), var(--move-y));
+  }
+}

@@ -1,0 +1,558 @@
+.chess-profile {
+  direction: rtl;
+  width: 100%;
+  max-width: 620px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 0 14px 35px;
+  background: #171b1f;
+  color: #f0f1f2;
+  font-family: 'Cairo', sans-serif;
+}
+
+.cp-topbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #30363b;
+}
+
+.cp-back {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: #282e33;
+  color: #e6e9eb;
+  font-size: 28px;
+}
+
+.cp-brand {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.cp-brand span {
+  color: #81b64c;
+}
+
+.cp-online {
+  color: #9ca5aa;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.cp-online i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: #81b64c;
+}
+
+.cp-identity {
+  overflow: hidden;
+  margin-top: 15px;
+  border: 1px solid #343b40;
+  border-radius: 12px;
+  background: #22272c;
+}
+
+.cp-cover {
+  height: 105px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 30%, #527d3d 0%, transparent 55%),
+    linear-gradient(110deg, #263b2c, #19251e 70%, #253a29);
+}
+
+.cp-cover-mark {
+  color: #d8efc4;
+  opacity: .16;
+  font-size: 100px;
+  line-height: 1;
+}
+
+.cp-cover-label {
+  color: #d6e6d0;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.cp-identity-content {
+  position: relative;
+  padding: 0 17px 18px;
+}
+
+.cp-avatar-area {
+  position: relative;
+  width: 91px;
+  height: 91px;
+  margin-top: -46px;
+  margin-bottom: 8px;
+}
+
+.cp-avatar {
+  display: block;
+  width: 91px;
+  height: 91px;
+  object-fit: cover;
+  border: 4px solid #22272c;
+  border-radius: 12px;
+  background: #344237;
+}
+
+.cp-avatar-empty {
+  display: grid;
+  place-items: center;
+  color: #b8d6a2;
+  font-size: 55px;
+}
+
+.cp-camera {
+  position: absolute;
+  left: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #22272c;
+  border-radius: 50%;
+  background: #81b64c;
+  color: #172018;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cp-player-name {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.cp-player-handle {
+  color: #aab3b9;
+  direction: ltr;
+  text-align: right;
+  font-size: 12px;
+}
+
+.cp-bio {
+  margin: 9px 0;
+  color: #b9c0c5;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cp-edit {
+  border: 1px solid #48534a;
+  border-radius: 6px;
+  padding: 8px 13px;
+  background: #303a32;
+  color: #dce8d5;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cp-edit-panel {
+  margin-top: 12px;
+  padding: 15px;
+  border: 1px solid #39443b;
+  border-radius: 10px;
+  background: #222a25;
+}
+
+.cp-edit-panel h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.cp-edit-panel label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #b8c5b1;
+  font-size: 12px;
+}
+
+.cp-edit-panel input,
+.cp-edit-panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #414b44;
+  border-radius: 6px;
+  padding: 10px;
+  outline: none;
+  background: #171d19;
+  color: white;
+  font-family: inherit;
+}
+
+.cp-edit-panel button {
+  width: 100%;
+  margin-top: 13px;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px;
+  background: #81b64c;
+  color: #172018;
+  font-family: inherit;
+  font-weight: 900;
+}
+
+.cp-message {
+  padding: 10px;
+  border-radius: 7px;
+  background: #293b2a;
+  color: #c8e6b6;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cp-rating {
+  margin-top: 13px;
+  padding: 16px;
+  border: 1px solid #3a4540;
+  border-radius: 10px;
+  background: #222a25;
+}
+
+.cp-rating-heading,
+.cp-rating-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cp-rating-heading {
+  color: #c7d0c4;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cp-rating-type {
+  color: #94b779;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.cp-rating-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 5px 0;
+}
+
+.cp-rating-number {
+  color: #a9d47d;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.3;
+  direction: ltr;
+}
+
+.cp-rating-level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d1d8ce;
+  font-size: 11px;
+}
+
+.cp-level-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #81b64c;
+}
+
+.cp-rating-footer {
+  padding-top: 9px;
+  border-top: 1px solid #39423c;
+  color: #9da99a;
+  font-size: 10px;
+}
+
+.cp-tabs {
+  display: flex;
+  gap: 5px;
+  margin: 15px 0;
+  border-bottom: 1px solid #353c40;
+}
+
+.cp-tabs button {
+  flex: 1;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 12px 3px;
+  background: transparent;
+  color: #aab2b7;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cp-tabs button.active {
+  border-bottom-color: #81b64c;
+  color: #c4e4a9;
+}
+
+.cp-section {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #343c40;
+  border-radius: 10px;
+  background: #22272c;
+}
+
+.cp-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.cp-section-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.cp-section-heading > span {
+  color: #91b875;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cp-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cp-stat {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  min-height: 69px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #2b3237;
+}
+
+.cp-stat-icon {
+  grid-row: 1 / 3;
+  color: #a6cf80;
+  font-size: 22px;
+  text-align: center;
+}
+
+.cp-stat strong {
+  color: #f1f3f4;
+  font-size: 21px;
+  line-height: 1.2;
+  direction: ltr;
+  text-align: right;
+}
+
+.cp-stat small {
+  color: #aab3b8;
+  font-size: 10px;
+}
+
+.cp-win-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #a84f4f;
+}
+
+.cp-win-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: #81b64c;
+}
+
+.cp-win-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 10px;
+  color: #aeb7b1;
+  font-size: 10px;
+}
+
+.cp-streak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #4a4937;
+  border-radius: 9px;
+  background: #302e23;
+}
+
+.cp-streak-icon {
+  font-size: 29px;
+}
+
+.cp-streak > div:nth-child(2),
+.cp-streak-best {
+  display: flex;
+  flex-direction: column;
+}
+
+.cp-streak strong {
+  color: #e8d18a;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.cp-streak span {
+  color: #b9b5a5;
+  font-size: 10px;
+}
+
+.cp-streak-best {
+  margin-right: auto;
+  text-align: center;
+}
+
+.cp-detail-list > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 3px;
+  border-bottom: 1px solid #353c40;
+  font-size: 12px;
+}
+
+.cp-detail-list > div:last-child {
+  border: 0;
+}
+
+.cp-detail-list span {
+  color: #aeb7bc;
+}
+
+.cp-detail-list strong {
+  color: #c5e6a9;
+  direction: ltr;
+}
+
+.cp-empty-games {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.cp-empty-games > div {
+  color: #91b875;
+  font-size: 45px;
+}
+
+.cp-empty-games h2 {
+  font-size: 17px;
+}
+
+.cp-empty-games p {
+  color: #aab3b8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cp-empty-games > span {
+  color: #91b875;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.cp-achievements {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 14px;
+  border: 1px solid #343c40;
+  border-radius: 9px;
+  background: #22272c;
+}
+
+.cp-achievements > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cp-achievement-icon {
+  font-size: 27px;
+}
+
+.cp-achievements strong,
+.cp-achievements small {
+  display: block;
+}
+
+.cp-achievements strong {
+  font-size: 12px;
+}
+
+.cp-achievements small {
+  margin-top: 4px;
+  color: #aab3b8;
+  font-size: 10px;
+}
+
+.cp-coming {
+  color: #91b875;
+  font-size: 10px;
+}
+
+.cp-logout {
+  width: 100%;
+  margin-top: 18px;
+  border: 1px solid #754545;
+  border-radius: 7px;
+  padding: 12px;
+  background: #382727;
+  color: #f0aaaa;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cp-footer {
+  padding: 24px 0 5px;
+  color: #707a80;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.profile-loading {
+  padding: 60px 10px;
+  color: #a9d47d;
+  text-align: center;
+}
+
+@media (min-width: 500px) {
+  .chess-profile {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .cp-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
