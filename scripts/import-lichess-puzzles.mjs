@@ -1,17 +1,15 @@
+
 import { Client } from 'pg'
 import { Chess } from 'chess.js'
 import { parse } from 'csv-parse'
 import { spawn } from 'node:child_process'
-import { createReadStream } from 'node:fs'
 
 const DATABASE_URL = process.env.DATABASE_URL
 const PUZZLE_FILE = process.env.PUZZLE_FILE || 'lichess_db_puzzle.csv.zst'
 const IMPORT_TARGET = Number(process.env.IMPORT_TARGET || 100000)
 const BATCH_SIZE = 500
 
-if (!DATABASE_URL) {
-  throw new Error('DATABASE_URL is missing')
-}
+if (!DATABASE_URL) throw new Error('DATABASE_URL is missing')
 
 const client = new Client({
   connectionString: DATABASE_URL,
@@ -23,30 +21,24 @@ function uciMove(position, uci) {
     throw new Error('Invalid UCI move')
   }
 
-  const result = position.move({
+  position.move({
     from: uci.slice(0, 2),
     to: uci.slice(2, 4),
     promotion: uci[4] || 'q'
   })
-
-  if (!result) throw new Error('Illegal move')
 }
 
 function convertPuzzle(row) {
   const moves = row.Moves.trim().split(/\s+/)
-
   if (moves.length < 2) throw new Error('Too few moves')
 
   const position = new Chess(row.FEN)
-
   uciMove(position, moves[0])
 
   const puzzleFen = position.fen()
   const solution = moves.slice(1)
 
-  for (const move of solution) {
-    uciMove(position, move)
-  }
+  for (const move of solution) uciMove(position, move)
 
   const dailyDate = row.DailyDate
     ? Date.parse(`${row.DailyDate}T00:00:00Z`)
@@ -89,7 +81,8 @@ async function insertBatch(rows) {
       opening_tags, daily_date_ms, is_active
     )
     VALUES ${placeholders.join(',')}
-    ON CONFLICT (puzzle_id) DO NOTHING
+    ON CONFLICT (puzzle_id)
+    DO UPDATE SET is_active = true
   `, values)
 
   return result.rowCount || 0
@@ -98,8 +91,23 @@ async function insertBatch(rows) {
 async function main() {
   await client.connect()
 
+  const countResult = await client.query(`
+    SELECT count(*)::int AS total
+    FROM public.training_puzzles
+    WHERE is_active = true
+  `)
+
+  const existing = countResult.rows[0].total
+  const remaining = Math.max(0, IMPORT_TARGET - existing)
+
   console.log('Connected to Supabase')
-  console.log(`Import target: ${IMPORT_TARGET}`)
+  console.log({ existing, target: IMPORT_TARGET, remaining })
+
+  if (remaining === 0) {
+    console.log('Inventory already reached target.')
+    await client.end()
+    return
+  }
 
   const decompressor = spawn('zstd', ['-dc', PUZZLE_FILE])
   const parser = parse({
@@ -108,21 +116,23 @@ async function main() {
     skip_empty_lines: true
   })
 
-  let parsed = 0
-  let imported = 0
-  let skipped = 0
-  let batch = []
-  let stopping = false
-
-  decompressor.on('error', error => {
-    if (!stopping) console.error('Decompressor error:', error)
+  const closePromise = new Promise((resolve, reject) => {
+    decompressor.once('error', reject)
+    decompressor.once('close', (code) => resolve(code))
   })
 
   decompressor.stdout.pipe(parser)
 
+  let parsed = 0
+  let imported = 0
+  let skipped = 0
+  let batch = []
+
   try {
     for await (const row of parser) {
       parsed++
+
+      if (imported >= remaining) continue
 
       try {
         batch.push(convertPuzzle(row))
@@ -130,32 +140,33 @@ async function main() {
         skipped++
       }
 
-      if (batch.length >= BATCH_SIZE) {
+      const capacity = Math.min(BATCH_SIZE, remaining - imported)
+
+      if (batch.length >= capacity) {
         imported += await insertBatch(batch)
         batch = []
 
         if (parsed % 10000 < BATCH_SIZE) {
-          console.log({
-            parsed,
-            imported,
-            skipped
-          })
-        }
-
-        if (imported >= IMPORT_TARGET) {
-          stopping = true
-          break
+          console.log({ parsed, imported, skipped })
         }
       }
     }
 
-    if (batch.length && imported < IMPORT_TARGET) {
+    if (batch.length && imported < remaining) {
       imported += await insertBatch(batch)
     }
+
+    const exitCode = await closePromise
+    if (exitCode !== 0) {
+      throw new Error(`zstd exited with code ${exitCode}`)
+    }
   } finally {
-    stopping = true
     parser.destroy()
-    decompressor.kill('SIGTERM')
+
+    if (decompressor.exitCode === null) {
+      decompressor.kill('SIGTERM')
+    }
+
     await client.end()
   }
 
